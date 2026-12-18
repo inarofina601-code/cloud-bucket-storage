@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bucket Storage - Sistem Penyimpanan Akademik</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Kiri -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Bucket Storage</h2>
+                <button id="btn-create-bucket" class="btn btn-primary full-width">+ Buat bucket</button>
+            </div>
+            
+            <ul id="bucket-list" class="bucket-list">
+                <!-- Daftar bucket akan di-render oleh JS -->
+            </ul>
+
+            <div class="sidebar-footer">
+                <span id="storage-summary">Total terpakai: 0 B di 0 bucket</span>
+            </div>
+        </aside>
+
+        <!-- Area Konten Utama -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="breadcrumb" id="breadcrumb">
+                    <span class="crumb-bucket" id="active-bucket-name">Pilih Bucket</span>
+                    <span id="folder-path"></span>
+                </div>
+
+                <div class="toolbar">
+                    <input type="text" id="search-input" placeholder="Cari nama file/folder..." class="search-input">
+                    <button id="btn-create-folder" class="btn btn-outline">Folder baru</button>
+                    <label for="file-upload" class="btn btn-primary upload-label">Unggah file</label>
+                    <input type="file" id="file-upload" multiple accept=".pdf,.docx,.xlsx,.jpg,.jpeg,.png" hidden>
+                    <button id="btn-delete-bucket" class="btn btn-danger-outline">Hapus bucket</button>
+                </div>
+            </header>
+
+            <!-- Area Drag & Drop -->
+            <div id="drop-zone" class="drop-zone">
+                <p>Seret file (PDF, DOCX, XLSX, JPG) ke sini untuk mengunggah ke <strong id="drop-target-path">/</strong></p>
+            </div>
+
+            <!-- Tombol Kembali jika di dalam folder -->
+            <div id="back-nav" class="back-nav hidden">
+                <button id="btn-go-back" class="btn btn-sm">⬅ Kembali ke folder sebelumnya</button>
+            </div>
+
+            <!-- Daftar Folder dan File -->
+            <section id="content-area" class="content-area">
+                <div class="empty-state">Folder ini kosong. Unggah file atau buat folder baru.</div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal Input (Buat Bucket / Buat Folder) -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal">
+            <h3 id="modal-title">Judul Modal</h3>
+            <input type="text" id="modal-input" class="modal-input" placeholder="Masukkan nama...">
+            <div class="modal-actions">
+                <button id="modal-cancel" class="btn btn-outline">Batal</button>
+                <button id="modal-confirm" class="btn btn-primary">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
